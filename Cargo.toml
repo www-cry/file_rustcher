@@ -1,0 +1,12 @@
+[package]
+name = "file_rustcher"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "file_rustcher"
+path = "src/main.rs"
+
+[dependencies]
+rust_search = "2.2.1"
+sysinfo = "0.40.5"
