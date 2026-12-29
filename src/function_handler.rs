@@ -35,21 +35,28 @@ impl SearchParameters
         }
         }
         let mut buf: String = String::new();
-        println!("\nDo you happen to know the exact drive where it could be?\n1.Yes\n2.No");
-        io::stdin().read_line(&mut buf).expect("FUCK\n In collect_the_drives");
-        let choice: u8 = buf.trim().parse().expect("FFUCk");
+        println!("______________________________________\n");
+        println!("Do you happen to know the exact drive where it could be?\n1.Yes\n2.No");
+        println!("______________________________________\n");
+        io::stdin().read_line(&mut buf).expect("Error input In collect_the_drives\n");
+        let choice: u8 = buf.trim().parse().expect("Failed to convert the input in collect_the_drives\n");
         buf.clear();
         match choice
         {
-            1=> {println!("Then type the drive please :)\nThe example is: d, D\n");
-        io::stdin().read_line(&mut buf).expect("FUCK");
+            1=> {
+                println!("______________________________________\n");
+                println!("Then type the drive please :)\nThe example is: d, D");
+                println!("______________________________________\n");
+        io::stdin().read_line(&mut buf).expect("Failed to get input for drive selection\n");
         let requested_drive = buf.trim().to_uppercase();
         let edited_drive_for_comprassion = format!(r"{}:\", requested_drive);
 if let Some(Some(drive)) = self.collected_drives.iter().find(
     |drive| drive.as_deref() == Some(&edited_drive_for_comprassion)
 ) {
     self.selected_drive = Some(drive.clone());
+    println!("______________________________________\n");
     println!("Selected drive is: {}\n", drive);
+    println!("______________________________________\n\n\n");
 }
 },
 2=> {},
@@ -59,12 +66,16 @@ _=> println!("WRONG INPUT\n"),
     pub fn select_file_and_type(&mut self)
     {
         let mut buf: String = String::new();
+        println!("______________________________________\n");
         println!("Enter the file name\n");
+        println!("______________________________________\n\n\n");
         if io::stdin().read_line(&mut buf).is_ok()
         {
             self.filename = buf.trim().to_string();
         }
-        println!("\nWhat's ur max number of expected result?\n");
+        println!("\n______________________________________\n");
+        println!("What's ur max number of expected result?\n");
+        println!("______________________________________\n\n");
         let max_number: u64;
         let mut buf: String = String::new();
         if io::stdin().read_line(&mut buf).is_ok()
@@ -72,7 +83,9 @@ _=> println!("WRONG INPUT\n"),
             max_number = buf.trim().parse().expect("\nFailed to convert max_number");
             self.max_found = Some(max_number);
         }
-        println!("\nDo you happen to know the exact type of the file?\n1.Yes\n2.No\n");
+        println!("______________________________________\n");
+        println!("Do you happen to know the exact type of the file?\n1.Yes\n2.No");
+        println!("______________________________________\n\n");
         let mut buf = String::new();
         io::stdin().read_line(&mut buf).expect("Failed to get the answer in select_file_and_type");
         let choice:u8 = buf.trim().parse().expect("Failed to get argument for menu in select_file_and_type");
@@ -80,6 +93,7 @@ _=> println!("WRONG INPUT\n"),
         {
             1=>{
                 buf.clear();
+                println!("Enter the type: ");
                 if io::stdin().read_line(&mut buf).is_ok()
         {
             let redacted_buf: String = buf.trim().to_lowercase();
@@ -93,7 +107,7 @@ _=> println!("WRONG INPUT\n"),
         }
             },
             2=> {},
-            _=> println!("Fked up answer mate"),
+            _=> println!("Wrong input in select_file_and_type menu in selected_type_of_file\n"),
         }
         
     }
@@ -125,11 +139,16 @@ _=> println!("WRONG INPUT\n"),
         let mut buf:String = String::new();
         let mut filepath_buf:String = String::new();
         let filepath_parsed: String;
-        println!("\nDo you know the path where your file could be?\n 1. Yes\n 2. No\n");
+        println!("______________________________________\n");
+        println!("Do you know the path where your file could be?\n 1. Yes\n 2. No");
+        println!("______________________________________\n\n");
         io::stdin().read_line(&mut buf).expect("\nFailed to get your answer in menu_get_file_path");
         x = buf.trim().parse().expect("\nFailed to convert your answer in menu_get_file_path");
         match x{
-            1 => {println!("\nEnter the path then here's the example: D:\\Beach\n"); 
+            1 => {
+                println!("______________________________________\n");
+                println!("\nEnter the path then here's the example: D:\\Beach\n");
+                println!("______________________________________\n\n\n"); 
         if io::stdin().read_line(&mut filepath_buf).is_ok()
     {
         filepath_parsed = filepath_buf.to_string();
@@ -143,7 +162,9 @@ _=> println!("WRONG INPUT\n"),
 
     pub fn search_runner(&mut self)
     {
+        println!("______________________________________\n");
         println!("\n[Search] Extracting the settings... \n");
+        println!("______________________________________\n\n");
         let mut b = SearchBuilder::default();
         let new_location = self.known_path_to_file.as_deref()
         .map(str::trim).filter(|s| !s.is_empty())
@@ -175,21 +196,26 @@ _=> println!("WRONG INPUT\n"),
         {
             b = b.name_contains(self.filename.clone());
         }
+        println!("______________________________________\n");
         println!("\n[Search] Starting the search...");
+        println!("______________________________________\n\n");
         let dur = SystemTime::now();
         self.result = b.build().collect();
         let total_time_spent_looking_for_file = dur.elapsed();
         if !self.result.is_empty()
         {
-            println!("\nFound {} matches\nThe amount of time spent: {:?}", self.result.len(), total_time_spent_looking_for_file);
-            println!("\nHere's the list\n");
+            println!("______________________________________\n");
+            println!("Found {} matches\nThe amount of time spent: {:?}", self.result.len(), total_time_spent_looking_for_file);
+            println!("\nHere's the list:\n");
+
             for i in self.result.iter()
             {
                 println!("{}\n", i);
             }
+            println!("______________________________________\n");
         }
         else {
-            println!("\nSadly, I failed to get the result :c\n");
+            println!("\nSadly, I failed to find anything :c \n");
         }        
     }
 }
