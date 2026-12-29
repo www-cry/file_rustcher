@@ -73,10 +73,12 @@ fn main() {
         {
             if let Ok(user) = Users::new_with_refreshed_list()
             {
+                println!("______________________________________\n");
                 for x in &user
                 {
                     println!("Welcome {:?}", x.name());
                 }
+                println!("______________________________________\n");
             }
             menu_staff.first_menu_called = true;
         }
@@ -99,7 +101,10 @@ fn main() {
                 search_staff.collect_the_drives();
                 search_staff.select_file_and_type();
                 let f_name:&str = &search_staff.filename.to_string();
+                println!("______________________________________\n");
                 println!("Searcher filename: {}", f_name);
+                println!("______________________________________\n\n\n");
+
                 println!("Selected max_count is {}", search_staff.max_found.expect("Error in main with selected max_count"));
                 search_staff.menu_get_file_path();
                 if search_staff.known_path_to_file.is_some()
@@ -109,7 +114,10 @@ fn main() {
                 // the search function
                 search_staff.search_runner();
             },
-            2=>{println!("Bye!"); menu_staff.keep_menu_alive = false},
+            2=>{
+                println!("______________________________________\n");
+                println!("Bye!");
+                println!("______________________________________"); menu_staff.keep_menu_alive = false},
             _=>println!("the numba is either too big or 2 small :c\n"),
         }
     }
