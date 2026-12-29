@@ -29,7 +29,7 @@ In case you don't have Rust:
 - Clone the repo
 **In case you want an exe file**
 ```
-git clone <>
+git clone <https://github.com/www-cry/file_rustcher>
 cd file_rustcher
 cargo run --release
 ```
